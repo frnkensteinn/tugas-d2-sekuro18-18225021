@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Nama** | [Ihsan Fadhlih Akbar] |
-| **NIM** | [18225021]
+| **Nama** | Ihsan Fadhlih Akbar |
+| **NIM** | 18225021 |
 
 ---
 # Destroyer II — ROS 2 Control System
 
-> Proyek ini merupakan implementasi sistem kontrol dasar untuk Mobile Fortress Destroyer II menggunakan framework ROS 2 (Jazzy). Dibuat sebagai Tugas Day 2, Departemen Programming, Sekuro 18.
+> Proyek ini merupakan implementasi sistem kontrol dasar untuk Mobile Fortress Destroyer II menggunakan framework ROS 2. Dibuat sebagai Tugas Day 2, Departemen Programming, Sekuro 18.
 
 ---
 
@@ -23,27 +23,28 @@ Secara sederhana, ada dua sumber perintah gerak: **mode otomatis** (gerakan acak
 ## Arsitektur Node & Topic
 
 ```
-┌─────────────────────────┐         ┌──────────────────────────────┐
-│  auto_mode_destroyer    │         │   drive_mode_destroyer       │
-│  (Publisher - 2Hz)      │         │   (Publisher - Keyboard)     │
-└───────────┬─────────────┘         └──────────────┬───────────────┘
-            │                                      │
-            │ /autonomous_destroyer                │ /drive_destroyer
-            │ [geometry_msgs/Twist]                │ [geometry_msgs/Twist]
-                     ▼                                                                ▼
-       ┌────────────────────────────────────────────────┐
-       │           check_move_destroyer                 │
-       │           (Publisher-Subscriber)               │
-       │                                                │
-       └──────────┬─────────────────────┬───────────────┘
-                  │                     │
-                  │ /power_destroyer    │ /move_type
-                  │ [Twist]             │ [std_msgs/String]
-                               ▼                                   ▼
-       ┌────────────────────────────────────────────────┐
-       │              move_destroyer                    │
-       │              (Subscriber)                      │
-       └────────────────────────────────────────────────┘
+┌──────────────────────┐            ┌──────────────────────────┐
+│ auto_mode_destroyer  │            │  drive_mode_destroyer    │
+│ (Publisher - 2Hz)    │            │  (Publisher - Keyboard)  │
+└──────────┬───────────┘            └─────────────┬────────────┘
+           │                                      │
+           │ /autonomous_destroyer                │ /drive_destroyer
+           │ [geometry_msgs/Twist]                │ [geometry_msgs/Twist]
+           │                                      │
+           ▼                                      ▼
+┌───────────────────────────────────────────────────────────┐
+│                  check_move_destroyer                     │
+│                  (Publisher-Subscriber)                    │
+└────────────────────┬──────────────────┬───────────────────┘
+                     │                  │
+                     │ /power_destroyer │ /move_type
+                     │ [Twist]          │ [std_msgs/String]
+                     │                  │
+                     ▼                  ▼
+┌───────────────────────────────────────────────────────────┐
+│                     move_destroyer                        │
+│                     (Subscriber)                          │
+└───────────────────────────────────────────────────────────┘
 ```
 
 ### Ringkasan Koneksi
@@ -86,7 +87,7 @@ Node akhir yang hanya bertugas menampilkan informasi. Menerima data Twist dari /
 ## Prasyarat Sistem
 
 - Ubuntu 24.04 LTS
-- ROS 2 Jazzy Jalisco
+- ROS 2
 - Package: `rclcpp`, `geometry_msgs`, `std_msgs`
 - Build system: `ament_cmake`, `colcon`
 
